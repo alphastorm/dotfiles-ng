@@ -151,18 +151,21 @@ function install_brew_packages() {
   # Language servers omp/.omp/agent/lsp.json launches, several by their
   # /opt/homebrew/bin path. OMP runs typescript-language-server for projects
   # pinned below TypeScript 7 and `tsc --lsp` for the rest; luau runs
-  # tern-sidepulse's headless checks beside install_luau_lsp's server.
+  # tern-sidepulse's headless checks beside install_luau_lsp's server; ty serves
+  # repositories that type-check with it.
   brew install \
     bash-language-server \
     cmake-language-server \
     dockerfile-language-server \
     gopls \
     helm-ls \
+    just-lsp \
     luau \
     marksman \
     pyright \
     ruby-lsp \
     ruff \
+    ty \
     typescript \
     typescript-language-server \
     vscode-langservers-extracted \
