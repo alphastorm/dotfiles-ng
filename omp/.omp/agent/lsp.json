@@ -33,7 +33,6 @@
       }
     },
     "pyright": {
-      "command": "/opt/homebrew/bin/pyright-langserver",
       "args": ["--stdio"],
       "fileTypes": [".py", ".pyi"],
       "rootMarkers": [".git", "pyproject.toml", "pyrightconfig.json", "setup.py", "setup.cfg", "requirements.txt", "claim-data-pipeline/pyproject.toml"],
@@ -96,6 +95,12 @@
       "args": ["--stdio"],
       "fileTypes": [".dockerfile", "Dockerfile"],
       "rootMarkers": [".git", "Dockerfile", "docker-compose.yml", "docker-compose.yaml", ".dockerignore"]
+    },
+    "just-lsp": {
+      "command": "just-lsp",
+      "fileTypes": ["justfile", ".justfile", ".just"],
+      "languageId": "just",
+      "rootMarkers": ["justfile", "Justfile", ".justfile"]
     },
     "powershell-editor-services": {
       "command": "pwsh",
