@@ -34,6 +34,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sqlite3
 import subprocess
 import sys
@@ -293,6 +294,29 @@ def _catalogue() -> dict[str, dict[str, set[str]]] | None:
     return catalogue
 
 
+def _listed_models() -> dict[str, dict[str, set[str]]]:
+    """Provider -> model -> efforts that `omp models --json` lists for signed-in providers.
+
+    A provider with a roster bundled in OMP (antigravity-cli) never writes a
+    models.db row, so its selectors can resolve only against this listing. An
+    absent CLI or an unreadable listing lists nothing.
+    """
+    omp = shutil.which("omp")
+    if omp is None:
+        return {}
+    try:
+        proc = subprocess.run([omp, "models", "--json"], capture_output=True, text=True,
+                              timeout=60, check=False)
+        rows = json.loads(proc.stdout)["models"] if proc.returncode == 0 else []
+    except (OSError, subprocess.TimeoutExpired, json.JSONDecodeError, KeyError, TypeError):
+        return {}
+    listed: dict[str, dict[str, set[str]]] = {}
+    for row in rows:
+        if isinstance(row, dict) and isinstance(row.get("provider"), str) and "id" in row:
+            listed.setdefault(row["provider"], {})[row["id"]] = set(row.get("thinking") or ())
+    return listed
+
+
 def _configured_model_efforts() -> tuple[dict[str, dict[str, set[str]]], str | None]:
     """Return the effective effort ladders replaced by OMP `modelOverrides`."""
 
@@ -347,8 +371,9 @@ def check_model_selectors() -> Result:
 
     qualification.yml names `provider/model[:effort]`, and nothing in it can
     assert that any of the three parts exist. The provider has to be
-    authenticated far enough for OMP to have cached its catalogue, the model has
-    to be in that catalogue, and an effort suffix has to be one the model offers.
+    authenticated far enough for OMP to have cached its catalogue (or, for a
+    roster bundled in OMP, to list it), the model has to be in that catalogue,
+    and an effort suffix has to be one the model offers.
     This is the "selector not discovered against the installed build" blocker,
     answered automatically instead of by hand.
     """
@@ -365,6 +390,7 @@ def check_model_selectors() -> Result:
         return Result(FAIL, config_problem)
     problems: list[str] = []
     resolved = 0
+    listed: dict[str, dict[str, set[str]]] | None = None
     for name, value in sorted(qualified.items()):
         if not isinstance(value, dict) or not value.get("model"):
             continue
@@ -372,8 +398,13 @@ def check_model_selectors() -> Result:
         model, _, effort = rest.partition(":")
         offered = catalogue.get(provider)
         if offered is None:
+            if listed is None:
+                listed = _listed_models()
+            offered = listed.get(provider)
+        if offered is None:
             problems.append(
-                f"{name}: provider {provider!r} has no cached catalogue; authenticate it first"
+                f"{name}: provider {provider!r} has no cached catalogue and `omp models` "
+                "lists none; authenticate it first"
             )
         elif model not in offered:
             problems.append(f"{name}: {provider} serves no model {model!r}")

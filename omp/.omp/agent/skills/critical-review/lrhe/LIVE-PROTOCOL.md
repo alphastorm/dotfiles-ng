@@ -39,8 +39,7 @@ reviewer prose:
   and claude profiles exist; Gemini and Grok cannot drive a council;
 - strongCritic selects one or more required cross-family independent reviewers:
   the reciprocal critic first — Opus CVP for a GPT lead or Daybreak Blue for a
-  Claude lead — then the gemini-carbon lane for both leads, which runs Grok 4.7
-  while Google Antigravity is unavailable. Every member sits on every
+  Claude lead — then Gemini 4 Carbon for both leads. Every member sits on every
   focused review and full council;
 - supplements selects always-on cross-family supplemental evidence for every
   full council: useful for cheap decorrelation, but unable to rescue the
@@ -81,7 +80,7 @@ The resolver uses four explicit profile groups, not one role per model:
 
 | Group | GPT lead | Claude lead | Standing |
 |---|---|---|---|
-| strongCritic | Opus 5.5 through the CVP-approved route + the gemini-carbon lane (Grok 4.7 for now) | Daybreak Blue + the gemini-carbon lane (Grok 4.7 for now) | required cross-family independent evidence |
+| strongCritic | Opus 5.5 through the CVP-approved route + Gemini 4 Carbon | Daybreak Blue + Gemini 4 Carbon | required cross-family independent evidence |
 | supplements | none | GPT-6.2 Astra | always-on cross-family supplemental evidence |
 | leadFamilySecurity | qualified Daybreak Blue | Mythos 5.2 through the CVP-approved route | always-on same-lineage blind sample; supplemental evidence only |
 | architectureSpecialists | none | none | no live architecture specialist while Fable is paused |
@@ -895,7 +894,7 @@ object, so OMP validates the object itself.
 ```bash
 ./lrhe/canary.py trace-receipt --trace <session.jsonl> \
   --agent-definition ~/.omp/agent/agents/review-gemini-carbon.md --agent review-gemini-carbon \
-  --selector xai-oauth/grok-4.7:xhigh \
+  --selector antigravity-cli/gemini-4-carbon:medium \
   --evidence-delivery repository \
   --out lrhe-data/standing-amendment-vN/<amendment-id>.trace-receipt.json
 ```

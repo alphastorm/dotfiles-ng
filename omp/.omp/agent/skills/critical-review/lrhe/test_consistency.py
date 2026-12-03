@@ -1021,6 +1021,7 @@ def test_preflight_resolves_selectors_through_any_cache_key_discriminator(
     monkeypatch.setattr(preflight, "MODELS_DB", db)
     monkeypatch.setattr(preflight, "SKILL", tmp_path)
     monkeypatch.setattr(preflight, "MODELS_CONFIG", tmp_path / "absent-models.yml")
+    monkeypatch.setattr(preflight, "_listed_models", dict)
 
     _qualification(tmp_path, "opencode-go/kimi-k3")
     assert preflight.check_model_selectors().state == preflight.PASS
@@ -1038,6 +1039,28 @@ def test_preflight_resolves_selectors_through_any_cache_key_discriminator(
         result = preflight.check_model_selectors()
         assert result.state == preflight.FAIL, selector
         assert expected in result.detail, result.detail
+
+
+def test_preflight_resolves_a_bundled_roster_through_omp_models(tmp_path, monkeypatch):
+    """antigravity-cli's roster ships inside OMP and never writes a models.db row."""
+    db = tmp_path / "models.db"
+    _fake_catalogue(db, "anthropic", [{"id": "claude-opus-5-5"}])
+    monkeypatch.setattr(preflight, "MODELS_DB", db)
+    monkeypatch.setattr(preflight, "SKILL", tmp_path)
+    monkeypatch.setattr(preflight, "MODELS_CONFIG", tmp_path / "absent-models.yml")
+    monkeypatch.setattr(
+        preflight,
+        "_listed_models",
+        lambda: {"antigravity-cli": {"gemini-4-carbon": {"low", "medium", "high"}}},
+    )
+
+    _qualification(tmp_path, "antigravity-cli/gemini-4-carbon:medium")
+    assert preflight.check_model_selectors().state == preflight.PASS
+
+    _qualification(tmp_path, "antigravity-cli/gemini-4-carbon:xhigh")
+    result = preflight.check_model_selectors()
+    assert result.state == preflight.FAIL
+    assert "not 'xhigh'" in result.detail, result.detail
 
 
 def test_preflight_applies_effective_model_effort_overrides(tmp_path, monkeypatch):
