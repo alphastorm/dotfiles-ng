@@ -988,14 +988,19 @@ def _declared_contract_tools(evidence_delivery: str) -> list[str]:
     if evidence_delivery == "inline":
         return ["yield"]
     if evidence_delivery == "repository":
-        # Task reviewers expose repository traversal; LSP and AST tools remain
-        # configured allowlist entries but are disabled in the read-only runtime.
+        # The surface every repository seat must offer. LSP and AST search are optional:
+        # the runtime offers them when they are enabled, and a seat may call them
+        # (see _permitted_trace_tools).
         return ["read", "grep", "glob", "yield"]
     raise TraceCanaryError(
         f"evidence delivery must be 'inline' or 'repository', got {evidence_delivery!r}"
     )
 
 
+def _permitted_trace_tools(evidence_delivery: str) -> set[str]:
+    # A seat may call any read-only tool its lane declares, not only the required surface:
+    # omp 19.x offers lsp to every seat and ast_grep once astGrep.enabled is on.
+    return set(_declared_contract_tools(evidence_delivery)) | set(_contract_tools(evidence_delivery))
 
 
 def capture_trace_receipt(
@@ -1103,7 +1108,7 @@ def capture_trace_receipt(
         raise TraceCanaryError("trace has no served model telemetry")
 
     attempts, executions = _trace_tool_names(rows)
-    allowed = set(contract_declared_tools)
+    allowed = _permitted_trace_tools(evidence_delivery)
     forbidden_attempts = [name for name in attempts if name not in allowed]
     forbidden_executions = [name for name in executions if name not in allowed]
     failures: list[str] = []
@@ -1250,7 +1255,7 @@ def validate_trace_receipt(
             failures.append(
                 f"declared_tools is missing contract tools {missing_contract_tools!r}"
             )
-    allowed = set(contract_declared_tools)
+    allowed = _permitted_trace_tools(evidence_delivery)
     for key in ("tool_attempts", "tool_executions"):
         values = receipt.get(key)
         if not isinstance(values, list) or not values:
@@ -1258,7 +1263,7 @@ def validate_trace_receipt(
             continue
         if any(not isinstance(value, str) or value not in allowed for value in values):
             failures.append(
-                f"{key} contains a tool outside {contract_declared_tools!r}: {values!r}"
+                f"{key} contains a tool outside {sorted(allowed)!r}: {values!r}"
             )
         missing_tools = sorted(required_tools - set(values))
         if missing_tools:

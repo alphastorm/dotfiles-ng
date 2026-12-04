@@ -3719,6 +3719,34 @@ def test_repository_trace_receipt_rejects_runtime_extra_tool_use(tmp_path):
         canary.capture_trace_receipt(trace, agent, "review-grok", selector, "repository")
 
 
+def test_repository_trace_receipt_accepts_declared_lsp_and_ast_grep_calls(tmp_path):
+    # omp 19.x offers lsp to every seat and ast_grep once astGrep.enabled is on; both are
+    # read-only tools the lane declares, so calling them is not forbidden activity.
+    selector = "xai-oauth/grok-4.5:xhigh"
+    agent = tmp_path / "review-grok.md"
+    trace = tmp_path / "trace.jsonl"
+    receipt_path = tmp_path / "receipt.json"
+    _write_trace_agent(agent, selector, "repository")
+    _write_trace(
+        trace,
+        evidence_delivery="repository",
+        attempted=("read", "lsp", "ast_grep", "yield"),
+        executed=("read", "lsp", "ast_grep", "yield"),
+        runtime_extra_tools=("lsp", "ast_grep"),
+        emit_allowed_tools=False,
+        tool_surface=("read", "grep", "glob", "lsp", "ast_grep", "yield"),
+    )
+    receipt = canary.capture_trace_receipt(trace, agent, "review-grok", selector, "repository")
+    assert receipt["forbidden_tool_attempts"] == 0
+    assert receipt["forbidden_tool_executions"] == 0
+    assert receipt["declared_tools"] == ["read", "grep", "glob", "lsp", "ast_grep", "yield"]
+    receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
+    validated = canary.validate_trace_receipt(
+        receipt_path, agent, "review-grok", selector, "repository"
+    )
+    assert {"lsp", "ast_grep"} <= set(validated["tool_executions"])
+
+
 def test_repository_trace_receipt_requires_an_observed_read(tmp_path):
     selector = "xai-oauth/grok-4.5:xhigh"
     agent = tmp_path / "review-grok.md"
