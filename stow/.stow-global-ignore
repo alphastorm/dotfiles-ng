@@ -12,7 +12,7 @@ README.*
 # `bun install` inside a folded .omp/plugins put 89MB of node_modules in
 # dotfiles-private and wedged `stow -R omp-private` on 244 conflicts.
 # It collides just as surely with the other repository's link to the same
-# path: RepoPrompt writes plan exports into whatever directory its workspace is
+# path: RepoPrompt wrote plan exports into whatever directory its workspace was
 # rooted at, and one rooted in this checkout's critical-review skill wedged
 # `stow -R omp` on the private package's prompt-exports link.
 node_modules

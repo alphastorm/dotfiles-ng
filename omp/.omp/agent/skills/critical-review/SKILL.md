@@ -110,20 +110,6 @@ These bind every dispatch, focused or full council. Reviewers render verdicts; t
 
 The `lrhe/review_budget.py` CLI, run through the review venv, records each proof run with `e2e --lane-dir L --round N --head SHA --name NAME --cwd DIR -- argv...`; before dispatch, its `check --lane-dir L --round N --head SHA --spec PATH` enforces the budget. The JSON spec names `affected_invariants` for round 2. Round 3 additionally requires `--founder-decision PATH`: a `carrythrough.founder-decision.v1` record with `additional_full_councils` at least 1, `after_round` 2, and `after_head` equal to the head bound by `L/e2e-r2.json`; round 4 always refuses. The gate requires `L/e2e-rN.json` at that head, at least one run, and no failed runs. These admission limits also constrain the older epoch mechanics in the on-demand protocol; those mechanics never authorize an extra round.
 
-### RepoPrompt context preparation
-
-`skill://repoprompt-preparation` owns whether a work package gets the one
-lead-run Context Builder preparation, its exceptions, and the submission and
-recovery contract; never restate or vary it here. Review adds one deadline: a
-preparation that applies has succeeded before every design review and every
-full-council subject freeze. Its review evidence is the plan's `chat_id` and
-`oracle_export_path`, cited before packet construction or freeze; treat the plan
-as a preservation baseline for the accountable lead to check against current
-evidence. RepoPrompt prose is never a reviewer verdict, standing, authorization,
-frozen evidence, or acceptance proof, and reviewers do not receive it as an
-independent finding. A failed, unusable, or unresolved preparation is never
-rerun to unblock a review; continue without it.
-
 ### Runtime discovery boundary
 
 A council never owns the iterations that make a qualification, golden/E2E, or

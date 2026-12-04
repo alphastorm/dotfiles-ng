@@ -1,13 +1,5 @@
 {
   "$schema": "https://raw.githubusercontent.com/can1357/oh-my-pi/main/packages/coding-agent/src/config/mcp-schema.json",
-  "mcpServers": {
-    "RepoPromptCE": {
-      "type": "stdio",
-      "command": "/Users/srs/RepoPrompt/repoprompt_ce_cli",
-      "args": ["--backend", "app"],
-      "timeout": 3600000,
-      "instructions": false
-    }
-  },
+  "mcpServers": {},
   "disabledServers": ["computer-use"]
 }

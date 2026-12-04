@@ -368,11 +368,6 @@ function install_osx_settings() {
   # SSH session on a host nobody is logged in to graphically lacks
   osascript -e 'tell application "System Events" to tell appearance preferences to set dark mode to true' ||
     echo "note: dark mode not set: no GUI session reachable from here" >&2
-  # RepoPrompt CE runs Codex from the codex cask. It launches the exact path its
-  # Settings stored, and a versioned Caskroom path disappears on `brew upgrade`,
-  # so point it at the cask's link. RepoPrompt reads this at its next launch.
-  defaults write com.pvncher.repoprompt.ce codexRuntimeSelectionMode external
-  defaults write com.pvncher.repoprompt.ce codexRuntimeExecutablePath "$HOMEBREW_PREFIX/bin/codex"
 }
 
 function install_linux_settings() {
