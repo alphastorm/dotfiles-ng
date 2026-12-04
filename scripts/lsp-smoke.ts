@@ -82,8 +82,11 @@ for (const spec of cases) {
 	const expected = action === "diagnostics" ? rest.join(":") : "";
 	let ok = false;
 	let report: string;
+	const start = performance.now();
+	let elapsed: number;
 	try {
 		const result = await tool.execute("lsp-smoke", params as Parameters<LspTool["execute"]>[1]);
+		elapsed = performance.now() - start;
 		const text = result.content.map(part => (part.type === "text" ? part.text : "")).join("\n");
 		const details = result.details as { success?: boolean; serverName?: string } | undefined;
 		const servers = (details?.serverName ?? "").split(", ").filter(Boolean);
@@ -101,10 +104,11 @@ for (const spec of cases) {
 		});
 		report = [...served, ...text.split("\n").map(line => `  ${line}`)].join("\n");
 	} catch (error) {
+		elapsed = performance.now() - start;
 		report = `  ${error instanceof Error ? error.message : String(error)}`;
 	}
 	if (!ok) failed++;
-	console.log(`${ok ? "PASS" : "FAIL"} ${spec}\n${report}`);
+	console.log(`${ok ? "PASS" : "FAIL"} ${spec} (${(elapsed / 1000).toFixed(3)}s)\n${report}`);
 }
 await shutdownAll();
 process.exit(failed === 0 ? 0 : 1);
