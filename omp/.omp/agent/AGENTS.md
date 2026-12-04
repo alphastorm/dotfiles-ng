@@ -19,10 +19,6 @@
 - Delegation: give each ordinary worker task item a compact `outputSchema` and have the worker write long evidence to files; collect parallel ordinary jobs with one eval `wait([...])` barrier instead of waking once per completion; use a fresh worker per round or work package, never a long-lived prep or finalize worker. Resolver-selected `review-*` Tasks are exempt: submit the emitted payload unchanged and consume its protected blocking result; never add Task fields, require reviewer file writes, detach the batch, or collect it as a job.
 - When everything left in a top-level session waits on its own background jobs or subagents, end the turn instead of calling `wait`; their completions wake the session. Only subagents, which finish when they end a turn, block in `wait`.
 
-## RepoPrompt
-
-- Before the first mutation of design work or of complex, cross-cutting, multi-repository, or predecessor-state-sensitive implementation, read skill://repoprompt-preparation and follow it exactly. It owns whether a work package needs the one lead-run preparation, the exceptions, and the submission contract; its output is context for the accountable lead and never authorizes, reviews, or accepts.
-
 ## Cloud processing
 
 - Repository work and research are cloud-permitted by default; never infer a separate confidential or local-only class. Only an explicit user, repository, or customer-policy `NO_CLOUD` marker blocks cloud-backed agents; evaluate it before every Task or hosted-reviewer dispatch. On provider or quota failure, use another declared route only while cloud processing remains allowed; otherwise stop without effect.

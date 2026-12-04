@@ -245,7 +245,7 @@ function seatStart(promptParts: string[], tools: string[]) {
 	};
 }
 
-// What OMP 18.18 makes active in a reviewer child of a lead session with RepoPrompt and omp-oracle.
+// What a reviewer child of a lead session can have active with an MCP server and omp-oracle mounted.
 const MOUNTED_SEAT_TOOLS = [
 	"read",
 	"grep",
@@ -253,8 +253,8 @@ const MOUNTED_SEAT_TOOLS = [
 	"lsp",
 	"yield",
 	"write",
-	"mcp__repopromptce_apply_edits",
-	"mcp__repopromptce_agent_run",
+	"mcp__example_write_file",
+	"mcp__example_agent_run",
 	"oracle_submit",
 	"exa_code",
 ];

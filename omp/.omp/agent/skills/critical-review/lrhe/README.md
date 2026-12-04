@@ -327,7 +327,6 @@ absent.
 | `test_review_sequence.py` | Epoch state machine, readiness gates, `qualification.py` roster resolution, and `review_checks.py` command contracts. |
 | `test_review_dispatch.py` | Risk floors, `review_dispatch.py prepare` / `verify-task`, inline and repository evidence bundles, and `REVIEW.md` bindings. |
 | `test_review_budget.py` | Two-pass review budget and remediation/refutation gating. |
-| `test_selector_canary.py` | Selector parsing, trace receipts, and canary ledger validation. |
 | `test_runner.py` | Pre-egress gates in `run_review.py`, zero-call transport spies on refusal, and prompt/ingest rights re-validation. |
 | `test_invariants.py` | `score_lrhe.py` and `analyze_lrhe.py` statistical invariants, replicate survival, cross-family judge enforcement, and stratum apportionment. |
 | `test_corpus_tools.py` | Corpus construction, scrubbing, and the six packet gates in `check_packet_gates.py`. |
