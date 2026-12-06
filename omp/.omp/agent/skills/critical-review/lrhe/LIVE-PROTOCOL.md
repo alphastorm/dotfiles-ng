@@ -888,8 +888,9 @@ and records that set as a `critical-review-tool-surface` transcript entry;
 `declared_tools` is that set when the entry exists, and otherwise the first
 `session_init`'s tools. OMP re-adds `report_issue` to any session without
 bash, so the recorded set can include it; the policy still refuses its calls.
-The same extension decodes a reviewer `yield` whose `data` is a JSON-encoded
-object, so OMP validates the object itself.
+OMP itself handles a reviewer `yield` whose `data` is a JSON-encoded string:
+from 18.20.0 it validates the decoded object and names what that object
+violates, and from 19.4.7 it also says where a malformed string stops parsing.
 
 ```bash
 ./lrhe/canary.py trace-receipt --trace <session.jsonl> \

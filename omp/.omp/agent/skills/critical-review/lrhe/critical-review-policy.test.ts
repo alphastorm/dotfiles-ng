@@ -285,29 +285,6 @@ describe("reviewer seat tools", () => {
 	});
 });
 
-describe("reviewer yield payload", () => {
-	const result = { summary: "ok", evidence: [], unresolved: [] };
-
-	test("hands the yield tool the object a JSON-encoded payload encodes", async () => {
-		const call = gate(READ_ONLY_PROMPT);
-
-		expect(await call("yield", { data: JSON.stringify(result) })).toEqual({ input: { data: result } });
-		expect(await call("yield", { type: "final", data: JSON.stringify(result) })).toEqual({
-			input: { type: "final", data: result },
-		});
-	});
-
-	test("leaves objects, incremental sections, non-object JSON, prose, and lead sessions alone", async () => {
-		const call = gate(READ_ONLY_PROMPT);
-
-		expect(await call("yield", { data: result })).toBeUndefined();
-		expect(await call("yield", { type: ["evidence"], data: JSON.stringify(result) })).toBeUndefined();
-		expect(await call("yield", { data: "[1, 2]" })).toBeUndefined();
-		expect(await call("yield", { data: "not json" })).toBeUndefined();
-		expect(await gate(LEAD_PROMPT)("yield", { data: JSON.stringify(result) })).toBeUndefined();
-	});
-});
-
 describe("unprotected task calls", () => {
 	test("passes batches with no reviewer item through untouched", async () => {
 		const verify = approvingVerifier();

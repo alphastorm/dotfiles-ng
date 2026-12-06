@@ -33,25 +33,6 @@ export function reviewerAllowedTools(prompt: readonly string[]): Record<string, 
 		: undefined;
 }
 
-/**
- * A reviewer's terminal `yield` whose `data` is JSON-encoded as a string, decoded to the object it
- * encodes. OMP adopts such a string only when the decoded object validates; otherwise it reports the
- * string ("expected object, received string") instead of what the object violates, so a model that
- * encodes `data` this way resubmits it unchanged until the schema check is dropped. Every reviewer
- * charter's output is an object, so decoding loses nothing. Incremental sections and strings that do
- * not encode an object are left alone.
- */
-export function decodedReviewerYield(input: unknown): Record<string, unknown> | undefined {
-	if (!isJsonObject(input) || typeof input.data !== "string" || Array.isArray(input.type)) return undefined;
-	let data: unknown;
-	try {
-		data = JSON.parse(input.data);
-	} catch {
-		return undefined;
-	}
-	return isJsonObject(data) ? { ...input, data } : undefined;
-}
-
 const TASK_TOOL = "task";
 const BLOCK_PREFIX = "critical-review dispatch";
 
@@ -415,8 +396,7 @@ export default function criticalReviewPolicy(
 					reason: `Critical reviewers are read-only and isolated; ${event.toolName} is not permitted.`,
 				};
 			}
-			const input = event.toolName === "yield" ? decodedReviewerYield(event.input) : undefined;
-			return input ? { input } : undefined;
+			return;
 		}
 
 		if (event.toolName !== TASK_TOOL) return;
