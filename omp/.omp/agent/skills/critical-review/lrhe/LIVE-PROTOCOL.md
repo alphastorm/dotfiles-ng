@@ -895,7 +895,7 @@ violates, and from 19.4.7 it also says where a malformed string stops parsing.
 ```bash
 ./lrhe/canary.py trace-receipt --trace <session.jsonl> \
   --agent-definition ~/.omp/agent/agents/review-gemini-carbon.md --agent review-gemini-carbon \
-  --selector antigravity-cli/gemini-4-carbon:medium \
+  --selector google-ai-ultra/gemini-4-carbon:medium \
   --evidence-delivery repository \
   --out lrhe-data/standing-amendment-vN/<amendment-id>.trace-receipt.json
 ```

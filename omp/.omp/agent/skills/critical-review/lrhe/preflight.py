@@ -297,7 +297,7 @@ def _catalogue() -> dict[str, dict[str, set[str]]] | None:
 def _listed_models() -> dict[str, dict[str, set[str]]]:
     """Provider -> model -> efforts that `omp models --json` lists for signed-in providers.
 
-    A provider with a roster bundled in OMP (antigravity-cli) never writes a
+    A provider with a roster bundled in OMP (google-ai-ultra) never writes a
     models.db row, so its selectors can resolve only against this listing. An
     absent CLI or an unreadable listing lists nothing.
     """
