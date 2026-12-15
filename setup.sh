@@ -666,7 +666,11 @@ function stow_dotfiles() {
     "$HOME/.omp/agent/extensions" \
     "$HOME/.omp/agent/skills" \
     "$HOME/.omp/agent/skills/critical-review" \
-    "$HOME/.omp/profiles/audit/agent"
+    "$HOME/.omp/profiles/audit/agent" \
+    "$HOME/.gemini" \
+    "$HOME/.gemini/config" \
+    "$HOME/.gemini/config/rules" \
+    "$HOME/.gemini/config/plugins"
   stow -S -t "$HOME" omp
 }
 
@@ -807,12 +811,20 @@ EOF
   # unstows first; do the same here so a rerun repairs rather than jams.
   # Skill installers write into ~/.agents too, and this package ships only its
   # rules, so the directory itself stays real (see the pre-create list above).
-  mkdir -p "$HOME/.agents"
+  mkdir -p \
+    "$HOME/.agents" \
+    "$HOME/.gemini" \
+    "$HOME/.gemini/config" \
+    "$HOME/.gemini/config/rules" \
+    "$HOME/.gemini/config/plugins"
   stow -R -d "$private_dir" -t "$HOME" omp-private
-  # Extensions are executable configuration. Keep their source package unwritable
-  # by group/other users: the stowed entries inherit the checkout file modes.
+  # Extensions and Antigravity plugins are executable configuration. Keep their
+  # source packages unwritable by group/other users: stowed entries inherit checkout modes.
   if [ -d "$private_dir/omp-private/.omp/agent/extensions" ]; then
     chmod -R go-w "$private_dir/omp-private/.omp/agent/extensions"
+  fi
+  if [ -d "$private_dir/omp-private/.gemini/config/plugins" ]; then
+    chmod -R go-w "$private_dir/omp-private/.gemini/config/plugins"
   fi
   if [ "$OS" == "Darwin" ]; then
     stow -R -d "$private_dir" -t "$HOME" zsh-private
