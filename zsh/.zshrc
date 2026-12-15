@@ -258,6 +258,10 @@ alias v='vim'
 alias vu='vim +PlugUpdate +qa!'
 alias ..='cd ..'
 
+# agy aliases
+alias agy='command agy --mode auto'
+alias agyy='command agy --dangerously-skip-permissions'
+
 # git aliases
 alias gaa='git add --all'
 alias gc='git commit --verbose'
