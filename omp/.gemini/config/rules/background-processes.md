@@ -1,11 +1,13 @@
 ---
 trigger: model_decision
-description: "Applies when starting long-running servers, watchers, tunnels, SSH sessions, or long builds that must stay alive across turns or user steering"
+description: "Applies when starting long-running servers, watchers, tunnels, SSH sessions, or independent builds that must stay alive across turns or user steering"
 ---
 
 # Persistent background processes
 
-Long-lived support processes (dev servers, tunnels, watchers, persistent SSH sessions, long builds) should not be trapped inside a turn's short-lived task tree where turn cancellation kills them.
+Long-lived support processes (dev servers, tunnels, watchers, persistent SSH sessions, independent builds) should not be trapped inside a turn's short-lived task tree where turn cancellation kills them.
+
+- **Builds or tests whose result the lead needs**: prefer a managed non-daemon `run_command` task with `NotificationTimeoutSeconds` so completion wakes the session automatically. A Tern pane keeps a process alive, but the lead will not automatically receive its exit status; if a pane is still necessary, arrange a separate completion signal and retain the log and exit status.
 
 - **Inside Tern (`TERN_PANE_SOCKET` is set)**: prefer launching long-running commands in a Tern daemon-managed pane rather than an agent background command:
   - New tab: `tern new tab --keep-open --cwd <dir> -- <command>`
