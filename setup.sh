@@ -669,6 +669,7 @@ function stow_dotfiles() {
     "$HOME/.omp/profiles/audit/agent" \
     "$HOME/.gemini" \
     "$HOME/.gemini/config" \
+    "$HOME/.gemini/config/agents" \
     "$HOME/.gemini/config/rules" \
     "$HOME/.gemini/config/plugins"
   stow -S -t "$HOME" omp
@@ -815,6 +816,7 @@ EOF
     "$HOME/.agents" \
     "$HOME/.gemini" \
     "$HOME/.gemini/config" \
+    "$HOME/.gemini/config/agents" \
     "$HOME/.gemini/config/rules" \
     "$HOME/.gemini/config/plugins"
   stow -R -d "$private_dir" -t "$HOME" omp-private

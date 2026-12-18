@@ -1,0 +1,16 @@
+---
+trigger: model_decision
+description: "Applies when starting long-running servers, watchers, tunnels, SSH sessions, or long builds that must stay alive across turns or user steering"
+---
+
+# Persistent background processes
+
+Long-lived support processes (dev servers, tunnels, watchers, persistent SSH sessions, long builds) should not be trapped inside a turn's short-lived task tree where turn cancellation kills them.
+
+- **Inside Tern (`TERN_PANE_SOCKET` is set)**: prefer launching long-running commands in a Tern daemon-managed pane rather than an agent background command:
+  - New tab: `tern new tab --keep-open --cwd <dir> -- <command>`
+  - Dedicated background session: `tern new session bg --keep-open --cwd <dir> -- <command>`
+  - Inspect and control with `tern ls --json`, `tern capture <block>`, `tern run <block> <cmd>`, `tern process <block>`, and `tern kill <block>`.
+  - Tern's session daemon owns these panes outside the agent's process tree, so they survive turn cancellation, steering, and agent restarts while remaining directly inspectable by the user.
+- **Outside Tern**: use `run_command` with `IsDaemon: true` for normal support daemons, or detach explicitly (`nohup <cmd> </dev/null ><logfile> 2>&1 &` with a recorded PID file) when a process must outlive session cancellation.
+- Always report the pane/session handle or PID and log path so the user can inspect or stop the process cleanly.
