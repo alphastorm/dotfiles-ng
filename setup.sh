@@ -151,8 +151,9 @@ function install_brew_packages() {
   # Language servers omp/.omp/agent/lsp.json launches, several by their
   # /opt/homebrew/bin path. OMP runs typescript-language-server for projects
   # pinned below TypeScript 7 and `tsc --lsp` for the rest; luau runs
-  # tern-sidepulse's headless checks beside install_luau_lsp's server; ty serves
-  # repositories that type-check with it.
+  # tern-sidepulse's headless checks beside install_luau_lsp's server; ty is the
+  # Python type checker. A repository still gated by Pyright re-enables the
+  # pyright entry in its .omp/lsp.json and runs it from its own environment.
   brew install \
     bash-language-server \
     cmake-language-server \
@@ -162,7 +163,6 @@ function install_brew_packages() {
     just-lsp \
     luau \
     marksman \
-    pyright \
     ruby-lsp \
     ruff \
     ty \

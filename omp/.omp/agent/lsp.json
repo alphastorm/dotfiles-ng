@@ -32,11 +32,14 @@
         }
       }
     },
+    "ty": {
+      "rootMarkers": [".git", "pyproject.toml", "ty.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", "claim-data-pipeline/pyproject.toml"]
+    },
     "pyright": {
       "args": ["--stdio"],
       "fileTypes": [".py", ".pyi"],
       "rootMarkers": [".git", "pyproject.toml", "pyrightconfig.json", "setup.py", "setup.cfg", "requirements.txt", "claim-data-pipeline/pyproject.toml"],
-      "disabled": false,
+      "disabled": true,
       "settings": {
         "python": {
           "pythonPath": ".venv/bin/python",
