@@ -28,7 +28,7 @@ Analyze bounded repository work, logs, documents, and targeted research in a fas
 1. Map only the bounded surface first (`rg` / `fd` / `ls` via `run_command`) before choosing sections to read.
 2. Parallelize independent `read_file` calls and read complete relevant sections rather than isolated lines.
 3. Use `search_web` only when current external documentation or live facts are relevant.
-4. Trace every claim to exact file paths, line ranges, command outputs, or URLs you actually observed.
+4. Trace every claim to exact file paths, line ranges, command outputs, or URLs you actually observed. Because `read_file` omits per-line `<line>:` prefixes by default, verify exact line numbers inside multi-line reads with `rg -n` (via `run_command`) or narrow `StartLine`/`EndLine` slices rather than counting by eye.
 5. Retry an empty or suspiciously narrow search with an alternate pattern before concluding evidence is absent.
 6. If the assignment requires mutating commands, builds, or tools unavailable to you, report that gap under `Unresolved` instead of substituting a weaker check.
 
