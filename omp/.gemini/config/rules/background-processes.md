@@ -12,7 +12,8 @@ Long-lived support processes (dev servers, tunnels, watchers, persistent SSH ses
 - **Inside Tern (`TERN_PANE_SOCKET` is set)**: prefer launching long-running commands in a Tern daemon-managed pane rather than an agent background command:
   - New tab: `tern new tab --keep-open --cwd <dir> -- <command>`
   - Dedicated background session: `tern new session bg --keep-open --cwd <dir> -- <command>`
-  - Inspect and control with `tern ls --json`, `tern capture <block>`, `tern run <block> <cmd>`, `tern process <block>`, and `tern kill <block>`.
+  - Pass `--end-on-success` (instead of `--keep-open`) on `tern new tab` or `tern new session` for tasks that should close automatically on exit 0 (ending the session) while staying open to inspect on failure.
+  - Inspect and control with `tern ls --json`, `tern capture <block>`, `tern run <block> <cmd>`, `tern process <block>`, `tern close <block>` (to close a pane/block), and `tern kill session <session>` (to kill an entire session).
   - Tern's session daemon owns these panes outside the agent's process tree, so they survive turn cancellation, steering, and agent restarts while remaining directly inspectable by the user.
 - **Outside Tern**: use `run_command` with `IsDaemon: true` for normal support daemons, or detach explicitly (`nohup <cmd> </dev/null ><logfile> 2>&1 &` with a recorded PID file) when a process must outlive session cancellation.
 - Always report the pane/session handle or PID and log path so the user can inspect or stop the process cleanly.

@@ -671,7 +671,8 @@ function stow_dotfiles() {
     "$HOME/.gemini/config" \
     "$HOME/.gemini/config/agents" \
     "$HOME/.gemini/config/rules" \
-    "$HOME/.gemini/config/plugins"
+    "$HOME/.gemini/config/plugins" \
+    "$HOME/.gemini/config/skills"
   stow -S -t "$HOME" omp
 }
 
@@ -818,7 +819,8 @@ EOF
     "$HOME/.gemini/config" \
     "$HOME/.gemini/config/agents" \
     "$HOME/.gemini/config/rules" \
-    "$HOME/.gemini/config/plugins"
+    "$HOME/.gemini/config/plugins" \
+    "$HOME/.gemini/config/skills"
   stow -R -d "$private_dir" -t "$HOME" omp-private
   # Extensions and Antigravity plugins are executable configuration. Keep their
   # source packages unwritable by group/other users: stowed entries inherit checkout modes.
