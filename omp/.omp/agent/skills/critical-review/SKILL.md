@@ -45,6 +45,8 @@ State concisely:
 6. result-validity conditions; and
 7. non-goals and the reasonable engineering budget.
 
+Never add a reporting bar to these, such as "return only residual defects": a seat takes it literally and drops what it found. Seats report every in-scope defect, and the lead filters in the ledger. Write requirements and invariants as separate, checkable statements, because seats test them one at a time.
+
 Apply the first matching class without asking the user to choose:
 
 1. explicit `NO_CLOUD` material: direct lead verification only; never dispatch hosted review, and record any unmet repository floor as unmet, never as independent review;
@@ -192,7 +194,7 @@ The verified assurance scope and packet bytes are reproduced in the generated ta
 Do not modify files or inspect peer output.
 
 # Assurance scope
-The packet's class, outcome, named assets and invariants, credible adversary, caps, recovery contract, result-validity conditions, and non-goals are binding. Do not promote the class, invent future consumers, expand the adversary model, or turn defense in depth into a requirement. Assess impact after current controls. Complexity, delivery delay, persistent state, maintenance, and newly introduced failure modes are adverse effects. Return no finding unless a falsifiable in-scope failure leaves meaningful residual impact; zero findings is valid.
+The packet's class, outcome, named assets and invariants, credible adversary, caps, recovery contract, result-validity conditions, and non-goals are binding. Do not promote the class, invent future consumers, expand the adversary model, or turn defense in depth into a requirement. Assess impact after current controls. Complexity, delivery delay, persistent state, maintenance, and newly introduced failure modes are adverse effects. Report every falsifiable in-scope failure with its residual impact, however small; if there is none, zero findings is valid.
 
 # Change
 Apply the common critical floor and the primary lens defined by your agent. Return falsifiable root-cause claims with exact evidence. This is review only; no implementation or competing rewrite.
@@ -225,5 +227,5 @@ Decision rules:
 - One empirical falsification outweighs repeated unsupported concern.
 - One reproducible exploit outweighs repeated approval.
 - P2/P3 findings do not block by default and receive a recorded `accept` or `defer`, except a small, obvious correction that joins the existing remediation batch as `mitigate`. A P2/P3 that defeats a mandatory acceptance requirement is an inconsistency to resolve under that requirement; its label never waives it.
-- Every returned item receives a ledger row and final disposition. Not every item receives code.
+- Every returned item receives a ledger row and final disposition, including a defect a seat names only in its `summary` because its 12 evidence items were full. Not every item receives code.
 - A finding whose adversary, protected asset, or consequence falls outside the packet's declared adversary, assets, and non-goals gets the default disposition `reject: outside declared adversary` — one ledger row, no implementation. Widening the declared scope is an owner decision made before the review, never a review output.
