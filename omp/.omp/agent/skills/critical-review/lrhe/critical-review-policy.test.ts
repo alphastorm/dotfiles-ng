@@ -181,6 +181,38 @@ describe("reviewer child boundary", () => {
 		}
 	});
 
+	test("lets a reviewer seat query lsp but never apply an edit or send a raw request", async () => {
+		for (const prompt of [READ_ONLY_PROMPT, FABLE_READ_ONLY_PROMPT]) {
+			const call = gate(prompt);
+
+			for (const input of [
+				{ action: "definition", file: "/repo/a.ts", symbol: "foo" },
+				{ action: "references", file: "/repo/a.ts", symbol: "foo" },
+				{ action: "rename", file: "/repo/a.ts", symbol: "foo", new_name: "bar", apply: false },
+				{ action: "rename_file", file: "/repo/a.ts", new_name: "/repo/b.ts", apply: false },
+				{ action: "code_actions", file: "/repo/a.ts" },
+				{ action: "code_actions", file: "/repo/a.ts", apply: false },
+			]) {
+				expect(await call("lsp", input)).toBeUndefined();
+			}
+			for (const input of [
+				{ action: "rename", file: "/repo/a.ts", symbol: "foo", new_name: "bar" },
+				{ action: "rename", file: "/repo/a.ts", symbol: "foo", new_name: "bar", apply: true },
+				{ action: "rename_file", file: "/repo/a.ts", new_name: "/repo/b.ts" },
+				{ action: "code_actions", file: "/repo/a.ts", query: "0", apply: true },
+			]) {
+				expect(reasonOf(await call("lsp", input))).toBe(
+					"Critical reviewers are read-only and isolated; lsp may query the language server but not apply a rename or code action, which writes the repository.",
+				);
+			}
+			expect(
+				reasonOf(await call("lsp", { action: "request", query: "workspace/executeCommand" })),
+			).toBe(
+				"Critical reviewers are read-only and isolated; lsp may not send a raw request, whose server command can edit the repository.",
+			);
+		}
+	});
+
 	test("applies the same host clamp to the Fable reviewer marker", async () => {
 		const call = gate(FABLE_READ_ONLY_PROMPT);
 
@@ -316,6 +348,9 @@ describe("unprotected task calls", () => {
 			await call("bash", { command: "git status", i: "Checking status" }),
 		).toBeUndefined();
 		expect(await call("edit", { i: "Editing", input: "" })).toBeUndefined();
+		expect(
+			await call("lsp", { action: "rename", file: "/repo/a.ts", symbol: "foo", new_name: "bar" }),
+		).toBeUndefined();
 	});
 
 	test("ignores a reviewer name that is not the agent field", async () => {

@@ -22,6 +22,28 @@ const READ_ONLY_TOOLS: Record<string, true> = {
 	yield: true,
 };
 
+/**
+ * Why a reviewer seat's lsp call would write, or undefined for a query. lsp is read-only until it
+ * applies an edit: a rename or file rename applies unless told not to, a code action only when told
+ * to. A raw request reaches any server method, and workspace/executeCommand lets the server answer
+ * with workspace/applyEdit, which OMP's LSP client applies. A workstation's read-only-subagent gate
+ * may refuse the same calls, but a host that installs this extension without one (the vendored
+ * runtime pack does) relies on this check alone.
+ */
+export function lspWriteRefusal(input: unknown): string | undefined {
+	if (!isJsonObject(input)) return undefined;
+	const { action, apply } = input;
+	const applies =
+		action === "rename" || action === "rename_file" ? apply !== false : action === "code_actions" && apply === true;
+	if (applies) {
+		return "lsp may query the language server but not apply a rename or code action, which writes the repository";
+	}
+	if (action === "request") {
+		return "lsp may not send a raw request, whose server command can edit the repository";
+	}
+	return undefined;
+}
+
 /** Custom entry recording a reviewer seat's tools after this policy narrowed them; canary receipts read it. */
 export const REVIEWER_TOOL_SURFACE_ENTRY = "critical-review-tool-surface";
 
@@ -395,6 +417,10 @@ export default function criticalReviewPolicy(
 					block: true,
 					reason: `Critical reviewers are read-only and isolated; ${event.toolName} is not permitted.`,
 				};
+			}
+			const lspWrite = event.toolName === "lsp" ? lspWriteRefusal(event.input) : undefined;
+			if (lspWrite) {
+				return { block: true, reason: `Critical reviewers are read-only and isolated; ${lspWrite}.` };
 			}
 			return;
 		}
