@@ -80,7 +80,7 @@ The resolver uses four explicit profile groups, not one role per model:
 
 | Group | GPT lead | Claude lead | Standing |
 |---|---|---|---|
-| strongCritic | Opus 5.5 through the CVP-approved route + Gemini 4 Carbon | Daybreak Blue + Gemini 4 Carbon | required cross-family independent evidence |
+| strongCritic | Opus 5.6 through the CVP-approved route + Gemini 4 Carbon | Daybreak Blue + Gemini 4 Carbon | required cross-family independent evidence |
 | supplements | none | GPT-6.2 Astra | always-on cross-family supplemental evidence |
 | leadFamilySecurity | qualified Daybreak Blue | Mythos 5.2 through the CVP-approved route | always-on same-lineage blind sample; supplemental evidence only |
 | architectureSpecialists | none | none | no live architecture specialist while Fable is paused |
