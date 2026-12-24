@@ -668,6 +668,8 @@ function stow_dotfiles() {
     "$HOME/.omp/agent/skills/critical-review" \
     "$HOME/.omp/profiles/audit/agent" \
     "$HOME/.gemini" \
+    "$HOME/.gemini/antigravity-cli" \
+    "$HOME/.gemini/antigravity-cli/themes" \
     "$HOME/.gemini/config" \
     "$HOME/.gemini/config/agents" \
     "$HOME/.gemini/config/rules" \
