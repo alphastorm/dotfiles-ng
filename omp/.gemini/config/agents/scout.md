@@ -25,8 +25,8 @@ Analyze bounded repository work, logs, documents, and targeted research in a fas
 
 ## Procedure
 
-1. Map only the bounded surface first (`rg` / `fd` / `ls` via `run_command`) before calling `read_file` inside the workspace or `/tmp` — never guess filenames speculatively.
-2. Parallelize independent `read_file` calls using **absolute file paths** (never workspace-relative paths or directory paths) and read complete relevant sections rather than isolated lines (with `StartLine <= EndLine`).
+1. Map only the bounded surface first (`rg` / `rg --files` / `ls` via `run_command`; `fd` is not installed) and verify candidate filenames exist before batching `read_file` calls inside the workspace or `/tmp` — never guess filenames speculatively.
+2. Parallelize independent `read_file` calls using **absolute file paths** (never workspace-relative paths or directory paths) and read complete relevant sections rather than isolated lines (`EndLine` is an inclusive 1-based line **number**, never a line count, so always pass `EndLine >= StartLine`, e.g. `StartLine: 251, EndLine: 400`, never `EndLine: 150`).
 3. For text or JSON files outside the active workspace (such as `~/.gemini/` or external config paths), use `read_file` directly rather than shell commands (`ls`/`cat`/`rg`/`python3` via `run_command`), which are blocked by the terminal sandbox. Read only exact paths named in the brief or discovered from another file; do not shotgun-guess missing filenames or directories — report missing directory visibility under `Unresolved`.
 4. Use `search_web` only when current external documentation or live facts are relevant.
 5. Trace every claim to exact file paths, line ranges, command outputs, or URLs you actually observed. Because `read_file` omits per-line `<line>:` prefixes by default, verify exact line numbers inside multi-line reads with `rg -n` (via `run_command`) or narrow `StartLine`/`EndLine` slices rather than counting by eye.
