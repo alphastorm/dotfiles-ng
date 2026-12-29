@@ -142,10 +142,10 @@ function install_brew_packages() {
   # A Keybase.app installed outside Homebrew already serves; installing the cask
   # over it fails, and adopting it needs sudo.
   if [ "$(launchctl managername 2>/dev/null)" = Aqua ]; then
-    brew install --cask font-meslo-lg-nerd-font
+    brew install --cask font-meslo-lg-nerd-font textual
     [ -d /Applications/Keybase.app ] || brew install --cask keybase
   else
-    echo "note: skipping desktop casks font-meslo-lg-nerd-font and keybase outside a GUI session" >&2
+    echo "note: skipping desktop casks font-meslo-lg-nerd-font, textual and keybase outside a GUI session" >&2
   fi
 
   # Language servers omp/.omp/agent/lsp.json launches, several by their
