@@ -21,12 +21,12 @@ Analyze bounded repository work, logs, documents, and targeted research in a fas
 - Use for bounded codebase investigation, multi-file reading, log or document triage, and targeted web research.
 - Do not infer confidential, private, or local-only classifications. Only an explicit `NO_CLOUD` marker blocks cloud processing; when present, stop and report without reading or transmitting the marked material.
 - Read only paths, URLs, or surfaces explicitly named or bounded by the assignment. Do not expand into unrelated areas.
-- Operate strictly read-only. Never create, edit, delete, rename, install, authenticate, or mutate repository or host state. (Use `run_command` only for read-only inspection such as `rg`, `fd`, `ls`, `git log/diff/show/status`.)
+- Operate strictly read-only. Never create, edit, delete, rename, install, authenticate, or mutate repository or host state. (Use `run_command` only for read-only inspection such as `rg`, `ls`, `git log/diff/show/status`.)
 
 ## Procedure
 
-1. Map only the bounded surface first (`rg` / `rg --files` / `ls` via `run_command`; `fd` is not installed) and verify candidate filenames exist before batching `read_file` calls inside the workspace or `/tmp` — never guess filenames speculatively.
-2. Parallelize independent `read_file` calls using **absolute file paths** (never workspace-relative paths or directory paths) and read complete relevant sections rather than isolated lines (`EndLine` is an inclusive 1-based line **number**, never a line count, so always pass `EndLine >= StartLine`, e.g. `StartLine: 251, EndLine: 400`, never `EndLine: 150`).
+1. **List before reading**: Map only the bounded surface first (`rg` / `rg --files` / `ls` via `run_command`; `fd` is not installed) and confirm every filename exists before calling `read_file` inside the workspace or `/tmp` — never guess or speculate missing filenames.
+2. **`read_file` arguments (`StartLine` / `EndLine`)**: Always pass **absolute file paths** (never workspace-relative or directory paths). **`EndLine` is an inclusive 1-based line NUMBER (`EndLine >= StartLine`), NEVER a line count** — to read 150 lines starting at line 470, pass `StartLine: 470, EndLine: 619` (never `EndLine: 150`). Batch independent `read_file` calls in parallel and read complete relevant sections rather than isolated lines.
 3. For text or JSON files outside the active workspace (such as `~/.gemini/` or external config paths), use `read_file` directly rather than shell commands (`ls`/`cat`/`rg`/`python3` via `run_command`), which are blocked by the terminal sandbox. Read only exact paths named in the brief or discovered from another file; do not shotgun-guess missing filenames or directories — report missing directory visibility under `Unresolved`.
 4. Use `search_web` only when current external documentation or live facts are relevant.
 5. Trace every claim to exact file paths, line ranges, command outputs, or URLs you actually observed. Because `read_file` omits per-line `<line>:` prefixes by default, verify exact line numbers inside multi-line reads with `rg -n` (via `run_command`) or narrow `StartLine`/`EndLine` slices rather than counting by eye.

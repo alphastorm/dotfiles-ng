@@ -1,6 +1,6 @@
 ---
 trigger: model_decision
-description: "Applies when starting long-running servers, watchers, tunnels, SSH sessions, or independent builds that must stay alive across turns or user steering"
+description: "Applies when starting, inspecting, or checking long-running servers, watchers, tunnels, SSH sessions, independent builds, or live PIDs/processes"
 ---
 
 # Persistent background processes
